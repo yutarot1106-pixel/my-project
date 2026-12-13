@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "meetminutes"
+version = "0.1.0"
+description = "Personal meeting recorder backend: local transcription, diarization, speaker ID, Claude summaries, encrypted DB, RAG search"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "anthropic>=2.20",
+    "sqlcipher3-wheels>=0.5.7",
+    "numpy>=1.26",
+    "pydantic>=2.7",
+    "keyring>=25",
+]
+
+[project.optional-dependencies]
+# 文字起こし・話者分離・検索用の埋め込み（重いのでCPU版torchを先に入れること。README参照）
+ml = [
+    "faster-whisper>=1.2.1",
+    "pyannote.audio>=4.2",
+    "sentence-transformers>=3.0",
+    "transformers>=4.48",
+    "sentencepiece",
+]
+dev = ["pytest>=8"]
+
+[project.scripts]
+meetminutes = "meetminutes.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/meetminutes"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
