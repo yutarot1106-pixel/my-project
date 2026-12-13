@@ -80,9 +80,12 @@ def cmd_secrets(args, settings: Settings) -> None:
     names = {"anthropic": keystore.ANTHROPIC_API_KEY, "hf-token": keystore.HF_TOKEN, "db-key": keystore.DB_KEY}
     name = names[args.name]
     if args.action == "set":
-        value = getpass.getpass(f"{args.name} を入力（画面には表示されません）: ").strip()
+        current = keystore.get_secret(name)
+        hint = "（登録済み。変えない場合は空のまま Enter）" if current else ""
+        value = getpass.getpass(f"{args.name} を入力{hint}: ").strip()
         if not value:
-            raise SystemExit("空のため登録しませんでした")
+            print("変更しませんでした" if current else "空のため登録しませんでした")
+            return
         if name == keystore.DB_KEY and settings.db_path.exists():
             connect(settings.db_path, value).close()  # 鍵が正しいか確認
         keystore.set_secret(name, value)

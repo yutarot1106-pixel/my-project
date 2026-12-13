@@ -36,6 +36,23 @@ server/              PC側（Python）
 
 ## Windows でのセットアップ
 
+### かんたんセットアップ（おすすめ）
+
+PowerShell を開き、次の4行を貼り付けて実行します。あとは画面の案内に従うだけです
+（GitHub へのログインをブラウザで求められたら許可してください）。
+
+```powershell
+winget install --id Git.Git -e --silent --accept-package-agreements --accept-source-agreements
+$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+git clone https://github.com/yutarot1106-pixel/meet-minutes.git "$HOME\meet-minutes"
+powershell -ExecutionPolicy Bypass -File "$HOME\meet-minutes\setup-windows.ps1"
+```
+
+[setup-windows.ps1](setup-windows.ps1) が、以下の手動手順 1〜6 をまとめて行います（何度実行しても大丈夫です）。
+途中で「PowerShell を開き直して」と出たら、開き直して4行目だけをもう一度実行してください。
+
+### 手動で行う場合
+
 以下は PowerShell で実行します。
 
 ### 1. 必要なソフト
